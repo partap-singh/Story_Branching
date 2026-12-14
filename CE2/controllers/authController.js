@@ -1,5 +1,6 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 
 // Helper to generate signed JWT token
 const sendTokenResponse = (user, statusCode, res) => {
@@ -137,6 +138,9 @@ exports.getMe = async (req, res) => {
 exports.updateProgress = async (req, res) => {
     try {
         const userId = req.user ? req.user._id : req.body.userId;
+        if (!userId || !mongoose.Types.ObjectId.isValid(userId)) {
+            return res.status(404).json({ success: false, message: 'User not found' });
+        }
         const { xp, completedStories, usedFreeRetreatStories } = req.body;
 
         const updateData = {};

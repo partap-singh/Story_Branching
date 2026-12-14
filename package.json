@@ -1,16 +1,20 @@
 {
   "name": "story-branching-universe",
   "version": "2.0.0",
-  "description": "Dynamic Story Engine - AI-Powered Interactive Branching Story Universe (Express, Node.js, MongoDB Atlas)",
+  "description": "Dynamic Story Engine - AI-Powered Interactive Branching Story Universe (ReactJS FE, Express/MongoDB MVC CE2, Vanilla Prototype CE1)",
   "scripts": {
-    "start": "cd backend && npm start",
-    "dev": "cd backend && npm run dev",
-    "seed": "cd backend && npm run seed",
-    "install:backend": "cd backend && npm install",
-    "install:all": "cd backend && npm install"
+    "start": "npm start --prefix CE2",
+    "dev": "npm run dev --prefix CE2",
+    "dev:fe": "npm run dev --prefix FE",
+    "build": "npm run build --prefix FE",
+    "seed": "npm run seed --prefix CE2",
+    "install:backend": "npm install --prefix CE2",
+    "install:fe": "npm install --prefix FE",
+    "install:all": "npm install --prefix CE2 && npm install --prefix FE"
   },
   "keywords": [
     "story-branching",
+    "react",
     "express",
     "nodejs",
     "mongodb",

@@ -18,7 +18,7 @@ const seedData = async () => {
         await mongoose.connect(mongoUri);
         console.log('✅ Connected to MongoDB.');
 
-        const dbJsonPath = path.join(__dirname, '../../frontend/db.json');
+        const dbJsonPath = path.join(__dirname, '../../CE1/db.json');
         if (!fs.existsSync(dbJsonPath)) {
             console.error(`❌ db.json not found at: ${dbJsonPath}`);
             process.exit(1);
